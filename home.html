@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sara Mezit Šuško: Portfolio</title>
-<meta name="description" content="Personal design portfolio home page for Sara Mezit Šuško, a design graduate from Sarajevo working in marketing, UX, illustration and social media. Features seven case studies: PRAXIS, a UX/UI graduation project; two social media concept campaigns; a Sephora Sarajevo launch campaign; a Sarajevo Film Festival rebrand; an illustrated awareness poster; and a book cover redesign of The Stranger. Links to a CV page. Similar to a Behance profile.">
+<meta name="claude:search" content="Personal design portfolio home page for Sara Mezit Šuško, a design graduate from Sarajevo working in marketing, UX, illustration and social media. Features seven case studies: PRAXIS, a UX/UI graduation project; two social media concept campaigns; a Sephora Sarajevo launch campaign; a Sarajevo Film Festival rebrand; an illustrated awareness poster; and a book cover redesign of The Stranger. Links to a CV page. Similar to a Behance profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Allura&display=swap" rel="stylesheet">
@@ -132,6 +132,18 @@ footer{background:var(--dark);color:#d9c4ba;padding:2.5rem 0 3rem;font-size:.76r
 .backin>.lang{flex:none}
 .backin a[href*="LhW9W9aCcqSNvwvUtHRhnu"]{display:inline-block;text-decoration:none;color:var(--wine,#6b1f1a);border:1px solid var(--wine,#6b1f1a);border-radius:999px;padding:.45rem 1.1rem;font-family:var(--sans,"DM Mono",monospace);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;background:transparent}
 .backin a[href*="LhW9W9aCcqSNvwvUtHRhnu"]:hover{background:var(--wine,#6b1f1a);color:#fbf8ee}
+.thm{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;margin-left:.5rem;padding:0;border-radius:50%;border:1px solid var(--wine,#6b1f1a);background:rgba(251,248,238,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--wine,#6b1f1a);cursor:pointer;position:relative;z-index:60;font:inherit}
+.thm:hover{background:var(--wine,#6b1f1a);color:#fbf8ee}
+.thm svg{width:15px;height:15px;display:block;transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.thm:hover svg{transform:rotate(25deg) scale(1.08)}
+.thm .sun{display:none}
+html[data-sara-theme=dark] .thm .moon{display:none}
+html[data-sara-theme=dark] .thm .sun{display:block}
+.nav .thm{margin-left:.4rem}
+html.sara-fade{transition:filter .45s ease}
+html[data-sara-theme=dark]{filter:invert(1) hue-rotate(180deg) sepia(.12) brightness(.98);background:#fbf8ee}
+html[data-sara-theme=dark] img,html[data-sara-theme=dark] video,html[data-sara-theme=dark] .keep{filter:invert(1) hue-rotate(180deg)}
+@media(max-width:480px){.backin{gap:.35rem!important}.backin a[href*="LhW9W9aCcqSNvwvUtHRhnu"]{padding:.42rem .7rem;letter-spacing:.06em;font-size:.66rem}.backin .lang .lb{padding:.5rem .7rem;letter-spacing:.08em}.backin .thm{margin-left:.15rem;width:1.9rem;height:1.9rem}}
 
 </style>
 </head>
@@ -279,9 +291,23 @@ collect(document.body);
 var origTitle=document.title;
 window.__i18n={units:units,attrs:attrs,title:origTitle};
 var idx=function(l){return CODES.indexOf(l)-1};
+var SWAP=false,RM=false;try{RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var UP='ABCDEFGHIJKLMNOPQRSTUVWXYZ',LO='abcdefghijklmnopqrstuvwxyz';
+function scr(el,k){if(RM)return;var tn=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,tot=0;
+while((n=w.nextNode())){if(n.nodeValue.trim()){tn.push({n:n,f:n.nodeValue});tot+=n.nodeValue.length}}
+if(!tn.length)return;var tok={};el.__sw=tok;var t0=performance.now(),delay=Math.min(k*28,360),dur=Math.min(950,380+tot*7);
+function frame(now){if(el.__sw!==tok)return;var p=(now-t0-delay)/dur;
+if(p<0){tn.forEach(function(x){x.n.nodeValue=x.f.replace(/[A-Za-z\u00C0-\u024F]/g,function(c){return c===c.toUpperCase()?UP[(Math.random()*26)|0]:LO[(Math.random()*26)|0]})});requestAnimationFrame(frame);return}
+if(p>=1){tn.forEach(function(x){x.n.nodeValue=x.f});el.__sw=null;return}
+var cut=p*tot,pos=0;
+tn.forEach(function(x){var f=x.f,o='';for(var j=0;j<f.length;j++){var c=f.charAt(j);
+if(pos+j<cut||!/[A-Za-z\u00C0-\u024F]/.test(c))o+=c;else o+=(c===c.toUpperCase()&&c!==c.toLowerCase())?UP[(Math.random()*26)|0]:LO[(Math.random()*26)|0]}
+pos+=f.length;x.n.nodeValue=o});requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
 function apply(l){
 var i=idx(l);
-units.forEach(function(u){var t=(i>=0&&D[u.key])?D[u.key][i]:null;var v=t||u.orig;if(u.el.innerHTML!==v)u.el.innerHTML=v});
+var vh=window.innerHeight||800,ord=0;
+units.forEach(function(u){var t=(i>=0&&D[u.key])?D[u.key][i]:null;var v=t||u.orig;if(u.el.innerHTML!==v){u.el.innerHTML=v;if(SWAP){var r=u.el.getBoundingClientRect();if(r.bottom>-60&&r.top<vh+60)scr(u.el,ord++)}}});
 attrs.forEach(function(u){var t=(i>=0&&D[u.key])?D[u.key][i]:null;u.el.setAttribute(u.a,t||u.orig)});
 var tt=(i>=0&&D['@'+norm(origTitle)])?D['@'+norm(origTitle)][i]:null;document.title=tt||origTitle;
 document.documentElement.lang=HL[l];
@@ -319,11 +345,14 @@ if(nav){nav.insertBefore(bar,nav.querySelector('.pill'))}else{var bk=document.qu
 var btn=bar.querySelector('.lb');
 function close(){bar.classList.remove('open');btn.setAttribute('aria-expanded','false')}
 btn.addEventListener('click',function(e){e.stopPropagation();var o=bar.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')});
-bar.querySelectorAll('li button').forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-l'),true);close();btn.focus()})});
+bar.querySelectorAll('li button').forEach(function(x){x.addEventListener('click',function(){var l=x.getAttribute('data-l');close();btn.focus();
+if(HOST&&l!==cur){var ok=true;try{parent.postMessage({sara:'lang-req',l:l},'*')}catch(e){ok=false}
+if(ok){clearTimeout(window.__lp);window.__lp=setTimeout(function(){set(l,true)},2200);return}}
+set(l,true)})});
 document.addEventListener('click',function(e){if(!bar.contains(e.target))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){close()}});
 set(get(),false);
-if(HOST){window.addEventListener('message',function(e){var d=e.data;if(d&&d.sara==='lang'&&CODES.indexOf(d.l)>-1&&d.l!==cur)set(d.l,false)});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var m=/claude\.ai\/artifact\/([A-Za-z0-9]+)/.exec(a.getAttribute('href')||'');if(m&&MAP[m[1]]){e.preventDefault();try{parent.postMessage({sara:'go',r:MAP[m[1]]},'*')}catch(x){}}},true);try{parent.postMessage({sara:'hello'},'*')}catch(e){}}
+if(HOST){window.addEventListener('message',function(e){var d=e.data;if(d&&d.sara==='lang'&&CODES.indexOf(d.l)>-1){clearTimeout(window.__lp);if(d.l!==cur)set(d.l,false)}});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var m=/claude\.ai\/artifact\/([A-Za-z0-9]+)/.exec(a.getAttribute('href')||'');if(m&&MAP[m[1]]){e.preventDefault();try{parent.postMessage({sara:'go',r:MAP[m[1]]},'*')}catch(x){}}},true);try{parent.postMessage({sara:'hello'},'*')}catch(e){}}
 window.addEventListener('hashchange',function(){var g=get();if(g!==cur)set(g,false)});
 }catch(err){if(window.console)console.error(err)}
 })();
@@ -345,6 +374,30 @@ var cols=['#6b1f1a','#8a2a24','#561612','#a23a31'];
 P.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5),vy:(Math.random()-.3),r:8+Math.random()*7,rot:Math.random()*1.5,c:cols[(Math.random()*4)|0],t:performance.now(),life:800+Math.random()*500});
 if(P.length>60)P.shift();if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});
 addEventListener('resize',function(){if(c.parentNode)size()})}catch(e){}})();
+</script>
+<script>
+(function(){try{
+var HOST=window.name==='sara-shell',root=document.documentElement;
+var HLC={en:'en',nb:'no',bs:'bs',de:'de',tr:'tr'};
+var TL={en:['Switch to dark mode','Switch to light mode'],bs:['Uključi tamni način','Uključi svijetli način'],no:['Bytt til mørk modus','Bytt til lys modus'],de:['Zum dunklen Modus wechseln','Zum hellen Modus wechseln'],tr:['Koyu moda geç','Açık moda geç']};
+var theme='light';try{if(localStorage.getItem('sara-theme')==='dark')theme='dark'}catch(e){}
+function lbl(){var l=HLC[(root.lang||'en').slice(0,2)]||'en';return TL[l][theme==='dark'?1:0]}
+function setTheme(t,save,notify){theme=t;
+if(t==='dark')root.setAttribute('data-sara-theme','dark');else root.removeAttribute('data-sara-theme');
+var b=document.querySelector('.thm');if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');var x=lbl();b.setAttribute('aria-label',x);b.setAttribute('title',x)}
+if(save){try{localStorage.setItem('sara-theme',t)}catch(e){}}
+if(notify&&HOST){try{parent.postMessage({sara:'theme',t:t},'*')}catch(e){}}}
+var bar=document.querySelector('.lang');
+if(bar&&bar.parentNode){var tb=document.createElement('button');tb.type='button';tb.className='thm';
+tb.innerHTML='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+bar.parentNode.insertBefore(tb,bar.nextSibling);
+tb.addEventListener('click',function(){root.classList.add('sara-fade');setTheme(theme==='dark'?'light':'dark',true,true)});}
+setTheme(theme,false,false);
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.sara==='theme'&&(d.t==='dark'||d.t==='light')&&d.t!==theme)setTheme(d.t,false,false)});
+new MutationObserver(function(){setTheme(theme,false,false)}).observe(root,{attributes:true,attributeFilter:['lang']});
+window.addEventListener('storage',function(e){if(e.key==='sara-theme')setTheme(e.newValue==='dark'?'dark':'light',false,false)});
+
+}catch(err){if(window.console)console.error(err)}})();
 </script>
 
 </body>
