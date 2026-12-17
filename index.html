@@ -6,7 +6,7 @@
 <body><iframe id="v" name="sara-shell" title="Portfolio"></iframe>
 <script>
 (function(){
-var R={home:'p/home.html',cv:'p/cv.html',praxis:'p/praxis.html',sephora:'p/sephora.html',sff:'p/sff.html',metoo:'p/metoo.html',stranger:'p/stranger.html','sff-social':'p/sff-social.html','sephora-social':'p/sephora-social.html'};
+var R={home:'home.html',cv:'cv.html',praxis:'praxis.html',sephora:'sephora.html',sff:'sff.html',metoo:'metoo.html',stranger:'stranger.html','sff-social':'sff-social.html','sephora-social':'sephora-social.html'};
 var f=document.getElementById('v'),CODES=['en','bs','no','de','tr'],lang='en';
 try{var s=localStorage.getItem('sara-lang');if(s&&CODES.indexOf(s)>-1)lang=s}catch(e){}
 function cur(){var r=(location.hash||'').replace('#','');return R[r]?r:'home'}
